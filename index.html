@@ -261,11 +261,14 @@
             background-color: var(--primary-color);
             color: white;
             padding: 10px 20px;
+            border: 0;
             border-radius: 4px;
             text-decoration: none;
+            font: inherit;
             font-weight: 500;
             transition: background-color 0.3s ease;
             margin: 5px;
+            cursor: pointer;
         }
         
         .btn:hover {
@@ -318,6 +321,152 @@
             margin-bottom: 20px;
             background-color: #fff;
         }
+
+        .download-dialog {
+            width: min(460px, calc(100% - 32px));
+            max-width: none;
+            max-height: calc(100% - 32px);
+            margin: auto;
+            padding: 24px;
+            border: 0;
+            border-radius: 8px;
+            color: var(--text-color);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .download-dialog::backdrop {
+            background: rgba(0, 0, 0, 0.45);
+        }
+
+        .download-dialog h2 {
+            margin: 0 0 4px;
+            padding: 0;
+            border: 0;
+            font-size: 1.5rem;
+        }
+
+        .download-dialog .help-text {
+            margin-bottom: 18px;
+        }
+
+        .download-options {
+            border: 0;
+            margin: 0 0 18px;
+        }
+
+        .download-options legend {
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .download-choice-list {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        .download-choice-list.architectures {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .download-choice {
+            position: relative;
+        }
+
+        .download-choice input {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .download-choice span {
+            display: block;
+            padding: 9px 5px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .download-choice input:checked + span {
+            border-color: var(--primary-color);
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .download-choice input:focus-visible + span {
+            outline: 3px solid rgba(18, 140, 126, 0.35);
+            outline-offset: 2px;
+        }
+
+        .download-dialog-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .download-dialog-footer p {
+            margin: 0;
+            font-size: 0.85rem;
+        }
+
+        .download-dialog-actions {
+            display: flex;
+            flex-shrink: 0;
+            gap: 8px;
+        }
+
+        .download-dialog-actions .btn {
+            margin: 0;
+            cursor: pointer;
+        }
+
+        .download-progress {
+            min-height: 260px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .download-progress[hidden] {
+            display: none;
+        }
+
+        .download-spinner {
+            width: 40px;
+            height: 40px;
+            margin-bottom: 16px;
+            border: 3px solid var(--border-color);
+            border-top-color: var(--primary-color);
+            border-radius: 50%;
+            animation: download-spin 0.8s linear infinite;
+        }
+
+        @keyframes download-spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .download-progress p {
+            margin: 0 0 8px;
+            color: var(--light-text);
+        }
+
+        @media (max-width: 420px) {
+            .download-dialog {
+                padding: 20px;
+            }
+
+            .download-dialog-footer {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
         
         @media (max-width: 768px) {
             header {
@@ -350,6 +499,7 @@
             </div>
             <p class="tagline">A customizable Android and iPhone Whatsapp database parser that will give you the history of your Whatsapp conversations in HTML and JSON</p>
             <div class="action-buttons">
+                <button type="button" class="btn btn-secondary" id="open-download-dialog"><i class="fas fa-download"></i> Download</button>
                 <a href="https://github.com/KnugiHK/WhatsApp-Chat-Exporter" class="btn"><i class="fab fa-github"></i> GitHub</a>
                 <a href="https://pypi.org/project/whatsapp-chat-exporter/" class="btn btn-secondary"><i class="fab fa-python"></i> PyPI</a>
             </div>
@@ -407,7 +557,7 @@
 <p class="markdown-alert-title"><svg class="octicon octicon-light-bulb mr-2" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 1.5c-2.363 0-4 1.69-4 3.75 0 .984.424 1.625.984 2.304l.214.253c.223.264.47.556.673.848.284.411.537.896.621 1.49a.75.75 0 0 1-1.484.211c-.04-.282-.163-.547-.37-.847a8.456 8.456 0 0 0-.542-.68c-.084-.1-.173-.205-.268-.32C3.201 7.75 2.5 6.766 2.5 5.25 2.5 2.31 4.863 0 8 0s5.5 2.31 5.5 5.25c0 1.516-.701 2.5-1.328 3.259-.095.115-.184.22-.268.319-.207.245-.383.453-.541.681-.208.3-.33.565-.37.847a.751.751 0 0 1-1.485-.212c.084-.593.337-1.078.621-1.489.203-.292.45-.584.673-.848.075-.088.147-.173.213-.253.561-.679.985-1.32.985-2.304 0-2.06-1.637-3.75-4-3.75ZM5.75 12h4.5a.75.75 0 0 1 0 1.5h-4.5a.75.75 0 0 1 0-1.5ZM6 15.25a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 0 1.5h-2.5a.75.75 0 0 1-.75-.75Z"></path></svg>Tip</p>
 <p>If you plan to uninstall WhatsApp or delete your WhatsApp account, please make a backup of your WhatsApp database. You may want to use this exporter again on the same database in the future as the exporter develops.</p>
 </div>
-<p>If you would like to support this project, all you need to do is to contribute or share this project! If you think otherwise and want to make a donation, please refer to the <a href="https://blog.knugi.com/DONATE.html">Donation Guide</a>.</p>
+<p>If you would like to support this project, all you need to do is to contribute or share this project! If you think otherwise and want to make a donation, please refer to the <a href="https://blog.knugi.com/DONATE">Donation Guide</a>.</p>
 <p>To contribute, see the <a href="https://github.com/KnugiHK/WhatsApp-Chat-Exporter/blob/main/CONTRIBUTING.md">Contributing Guidelines</a>.</p>
 <h1>Usage</h1>
 <div class="markdown-alert markdown-alert-note">
@@ -417,7 +567,7 @@
 </div>
 <p>First, install the exporter by:</p>
 <pre><code class="language-shell">pip install whatsapp-chat-exporter
-pip install whatsapp-chat-exporter[android_backup]  :; # Optional, if you want it to support decrypting Android WhatsApp backup.
+pip install whatsapp-chat-exporter[android_backup] # Optional, if you want it to support decrypting Android WhatsApp backup.
 </code></pre>
 <p>Then, create a working directory in somewhere you want</p>
 <pre><code class="language-shell">mkdir working_wts
@@ -432,7 +582,7 @@ cd working_wts
 <p>Extract the WhatsApp database with whatever means, one possible means is to use the <a href="https://github.com/KnugiHK/WhatsApp-Key-DB-Extractor">WhatsApp-Key-DB-Extractor</a>. Note that the extractor only works on Android 4.0 to 13.</p>
 <p>After you obtain your WhatsApp database, copy the WhatsApp database and media folder to the working directory. The database is called msgstore.db. If you also want the name of your contacts, get the contact database, which is called wa.db. And copy the WhatsApp (Media) directory from your phone directly.</p>
 <p>And now, you should have something like this in the working directory.</p>
-<p><img src="imgs/android_structure.png" alt="Android folder structure"></p>
+<p><img src="https://raw.githubusercontent.com/KnugiHK/WhatsApp-Chat-Exporter/main/imgs/android_structure.png" alt="Android folder structure"></p>
 <h4>Extracting</h4>
 <p>Simply invoke the following command from shell.</p>
 <pre><code class="language-sh">wtsexporter -a
@@ -455,7 +605,7 @@ pip install whatsapp-chat-exporter[&quot;android_backup&quot;] # install along w
 <p>You will need the decryption key file from your phone. If you have root access, you can find it as <code>/data/data/com.whatsapp/files/key</code>. Otherwise, if you used WhatsApp-Key-DB-Extractor before, it will appear in the WhatsApp backup directory as <code>WhatsApp/Databases/.nomedia</code>.</p>
 <p>Place the decryption key file (key) and the encrypted WhatsApp Backup (msgstore.db.crypt14) in the working directory. If you also want the name of your contacts, get the contact database, which is called wa.db. And copy the WhatsApp (Media) directory from your phone directly.</p>
 <p>And now, you should have something like this in the working directory.</p>
-<p><img src="imgs/android_structure_backup.png" alt="Android folder structure with WhatsApp Backup"></p>
+<p><img src="https://raw.githubusercontent.com/KnugiHK/WhatsApp-Chat-Exporter/main/imgs/android_structure_backup.png" alt="Android folder structure with WhatsApp Backup"></p>
 <h4>Extracting</h4>
 <p>Simply invoke the following command from shell.</p>
 <pre><code class="language-sh">wtsexporter -a -k key -b msgstore.db.crypt14
@@ -469,7 +619,7 @@ pip install whatsapp-chat-exporter[&quot;crypt15&quot;] # install along with thi
 <p>Once you have copied the backup files to your computer, place the encrypted WhatsApp backup file (msgstore.db.crypt15) into the working directory. If you also wish to include your contacts&#39; names, obtain the contact database file, named wa.db. Additionally, copy the WhatsApp Media folder directly from your phone.</p>
 <p>If you do not have the 32 bytes hex key (64 hexdigits), place the decryption key file (encrypted_backup.key) extracted from Android. If you gave the 32 bytes hex key, simply put the key in the shell.</p>
 <p>Now, you should have something like this in the working directory (if you do not have 32 bytes hex key).</p>
-<p><img src="imgs/android_structure_backup_crypt15.png" alt="Android folder structure with WhatsApp Crypt15 Backup"></p>
+<p><img src="https://raw.githubusercontent.com/KnugiHK/WhatsApp-Chat-Exporter/main/imgs/android_structure_backup_crypt15.png" alt="Android folder structure with WhatsApp Crypt15 Backup"></p>
 <h5>Extracting</h5>
 <p>If you do not have 32 bytes hex key but have the key file available, simply invoke the following command from shell.</p>
 <pre><code class="language-sh">wtsexporter -a -k encrypted_backup.key -b msgstore.db.crypt15
@@ -510,7 +660,7 @@ wtsexporter -i -b &quot;C:\Users\[Username]\Apple\MobileSync\Backup\[device id]&
 </code></pre>
 <h2>Results</h2>
 <p>After extracting, you will get this:</p>
-<p><img src="imgs/pm.png" alt="Private Message"></p>
+<p><img src="https://raw.githubusercontent.com/KnugiHK/WhatsApp-Chat-Exporter/main/imgs/pm.png" alt="Private Message"></p>
 <h2>Working with Business</h2>
 <p>If you are working with WhatsApp Business, add the <code>--business</code> flag to the command</p>
 <pre><code class="language-sh">wtsexporter -a --business ...other flags
@@ -521,17 +671,18 @@ wtsexporter -i --business ...other flags
 <pre><code class="language-sh">&gt; wtsexporter --help
 usage: wtsexporter [-h] [--debug] [-a] [-i] [-e EXPORTED] [-w WA] [-m MEDIA] [-b BACKUP] [-d DB]
                    [-k [KEY]] [--call-db [CALL_DB_IOS]] [--wab WAB] [-o OUTPUT] [-j [JSON]]
-                   [--txt [TEXT_FORMAT]] [--no-html] [--size [SIZE]] [--no-reply] [--avoid-encoding-json]
+                   [--txt [TEXT_FORMAT]] [--no-html] [--size [SIZE]] [--avoid-encoding-json]
                    [--pretty-print-json [PRETTY_PRINT_JSON]] [--tg] [--per-chat] [--import] [-t TEMPLATE]
-                   [--offline OFFLINE] [--no-avatar] [--old-theme] [--headline HEADLINE] [-c]
-                   [--create-separated-media] [--time-offset {-12 to 14}] [--date DATE]
-                   [--date-format FORMAT] [--include [phone number ...]] [--exclude [phone number ...]]
-                   [--dont-filter-empty] [--enrich-from-vcards ENRICH_FROM_VCARDS]
-                   [--default-country-code DEFAULT_COUNTRY_CODE] [--incremental-merge]
-                   [--source-dir SOURCE_DIR] [--target-dir TARGET_DIR] [-s] [--check-update]
-                   [--check-update-pre] [--assume-first-as-me] [--business]
+                   [--offline OFFLINE] [--embed-css] [--no-avatar] [--old-theme] [--headline HEADLINE] [-c]
+                   [--create-separated-media] [--embed-exif] [--rename-media] [--time-offset {-12 to 14}]
+                   [--date DATE] [--date-format FORMAT] [--include [phone number ...]]
+                   [--exclude [phone number ...]] [--dont-filter-empty]
+                   [--enrich-from-vcards ENRICH_FROM_VCARDS] [--default-country-code DEFAULT_COUNTRY_CODE]
+                   [--incremental-merge] [--source-dir SOURCE_DIR] [--target-dir TARGET_DIR] [-s]
+                   [--check-update] [--check-update-pre] [--assume-first-as-me] [--business]
                    [--decrypt-chunk-size DECRYPT_CHUNK_SIZE]
-                   [--max-bruteforce-worker MAX_BRUTEFORCE_WORKER] [--no-banner] [--fix-dot-files]
+                   [--max-bruteforce-worker MAX_BRUTEFORCE_WORKER] [--licenses] [--no-banner]
+                   [--fix-dot-files]
 
 A customizable Android and iOS/iPadOS WhatsApp database parser that will give you the history of your
 WhatsApp conversations in HTML and JSON. Android Backup Crypt12, Crypt14 and Crypt15 supported.
@@ -550,10 +701,9 @@ Input Files:
   -w, --wa WA           Path to contact database (default: wa.db/ContactsV2.sqlite)
   -m, --media MEDIA     Path to WhatsApp media folder (default: WhatsApp)
   -b, --backup BACKUP   Path to Android (must be used together with -k)/iOS WhatsApp backup
-  -d, --db DB           Path to database file (default:
-                        msgstore.db/7c7fba66680ef796b916b067077cc246adacf01d)
-  -k, --key [KEY]       Path to key file. If this option is set for crypt15 backup but nothing is
-                        specified, you will be prompted to enter the key.
+  -d, --db DB           Path to database file (default: msgstore.db/7c7fba66680ef796b916b067077cc246adacf01d)
+  -k, --key [KEY]       Path to key file. If this option is set for crypt15 backup but nothing is specified,
+                        you will be prompted to enter the key.
   --call-db [CALL_DB_IOS]
                         Path to call database (default: 1b432994e958845fffe8e2f190f26d1511534088) iOS only
   --wab, --wa-backup WAB
@@ -567,15 +717,13 @@ Output Options:
   --no-html             Do not output html files
   --size, --output-size, --split [SIZE]
                         Maximum (rough) size of a single output file in bytes, 0 for auto
-  --no-reply            Do not process replies (iOS only) (default: handle replies)
 
 JSON Options:
   --avoid-encoding-json
                         Don&#39;t encode non-ascii characters in the output JSON files
   --pretty-print-json [PRETTY_PRINT_JSON]
                         Pretty print the output JSON.
-  --tg, --telegram      Output the JSON in a format compatible with Telegram export (implies json-per-
-                        chat)
+  --tg, --telegram      Output the JSON in a format compatible with Telegram export (implies --per-chat)
   --per-chat            Output the JSON file per chat
   --import              Import JSON file and convert to HTML output
 
@@ -583,8 +731,9 @@ HTML Options:
   -t, --template TEMPLATE
                         Path to custom HTML template
   --offline OFFLINE     Relative path to offline static files
+  --embed-css           Embed the Tailwind runtime directly in each HTML file
   --no-avatar           Do not render avatar in HTML output
-  --old-theme           Use the old Telegram-alike theme
+  --old-theme           Use the old Telegram-alike theme (Deprecated)
   --headline HEADLINE   The custom headline for the HTML output. Use &#39;??&#39; as a placeholder for the chat
                         name
 
@@ -593,9 +742,13 @@ Media Handling:
   --create-separated-media
                         Create a copy of the media seperated per chat in &lt;MEDIA&gt;/separated/ directory
 
+Media Timestamp Options:
+  --embed-exif          Embed message timestamp in EXIF data of media files (requires piexif/Pillow)
+  --rename-media        Rename media files with timestamp prefix (YYYY-MM-DD_HH-MM-SS_filename)
+
 Filtering Options:
   --time-offset {-12 to 14}
-                        Offset in hours (-12 to 14) for time displayed in the output
+                        Offset in hours (-12 to 14) for time displayed in the output. Defaults to the local time zone
   --date DATE           The date filter in specific format (inclusive)
   --date-format FORMAT  The date format for the date filter
   --include [phone number ...]
@@ -638,11 +791,12 @@ Miscellaneous:
                         speed.
   --max-bruteforce-worker MAX_BRUTEFORCE_WORKER
                         Specify the maximum number of worker for bruteforce decryption.
+  --licenses            Print the bundled third-party license notices (Nuitka standalone binary only)
   --no-banner           Do not show the banner
   --fix-dot-files       Fix files with a dot at the end of their name (allowing the outputs be stored in
                         FAT filesystems)
 
-WhatsApp Chat Exporter: 0.13.0 Licensed with MIT. See https://wts.knugi.dev/docs?dest=osl for all open
+WhatsApp Chat Exporter: 0.14.0 Licensed with MIT. See https://wts.knugi.dev/docs?dest=osl for all open
 source licenses.
 </code></pre>
 <h1>Verifying Build Integrity</h1>
@@ -661,7 +815,7 @@ source licenses.
 <p>This project officially supports all non-EOL (End-of-Life) versions of Python. Once a Python version reaches EOL, it is dropped in the next release. See <a href="https://devguide.python.org/versions/">Python&#39;s EOL Schedule</a>.</p>
 <h1>Legal Stuff &amp; Disclaimer</h1>
 <p>This is a MIT licensed project.</p>
-<p>The Telegram Desktop&#39;s export is the reference for whatsapp.html in this repo.</p>
+<p>The Telegram Desktop&#39;s export is the reference for <code>whatsapp_old.html</code> in this repo.</p>
 <p><code>bplist.py</code> was released by Vladimir &quot;Farcaller&quot; Pouzanov under MIT license.</p>
 <p>Please also refer to any files prefixed with <code>LICENSE</code> to obtain copies of the various licenses.</p>
 <p>WhatsApp Chat Exporter is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the WhatsApp LLC, or any of its subsidiaries or its affiliates. The official WhatsApp LLC website can be found at <a href="https://www.whatsapp.com/">https://www.whatsapp.com/</a>.</p>
@@ -684,9 +838,58 @@ source licenses.
                 <a href="https://github.com/KnugiHK/WhatsApp-Chat-Exporter" style="color: white; margin: 0 10px;"><i class="fab fa-github fa-lg"></i></a>
                 <a href="https://matrix.to/#/#wtsexporter:matrix.org" style="color: white; margin: 0 10px;"><i class="fas fa-comments fa-lg"></i></a>
             </p>
-            <p><small>Last updated: 7/31/2026</small></p>
+            <p><small>Last updated: 12/27/2026</small></p>
         </div>
     </footer>
+
+    <dialog class="download-dialog" id="download-dialog" aria-labelledby="download-dialog-title">
+        <h2 id="download-dialog-title">Download WhatsApp Chat Exporter</h2>
+        <p class="help-text">Select your preferred operating system and architecture.</p>
+        <form id="download-form">
+            <fieldset class="download-options">
+                <legend>Operating System</legend>
+                <div class="download-choice-list">
+                    <label class="download-choice">
+                        <input type="radio" name="platform" value="windows" checked>
+                        <span>Windows</span>
+                    </label>
+                    <label class="download-choice">
+                        <input type="radio" name="platform" value="macos">
+                        <span>macOS</span>
+                    </label>
+                    <label class="download-choice">
+                        <input type="radio" name="platform" value="linux">
+                        <span>Linux</span>
+                    </label>
+                </div>
+            </fieldset>
+            <fieldset class="download-options">
+                <legend>Architecture</legend>
+                <div class="download-choice-list architectures">
+                    <label class="download-choice">
+                        <input type="radio" name="architecture" value="x64" checked>
+                        <span>x64 (64-bit)</span>
+                    </label>
+                    <label class="download-choice">
+                        <input type="radio" name="architecture" value="arm64">
+                        <span>ARM64</span>
+                    </label>
+                </div>
+            </fieldset>
+            <div class="download-dialog-footer">
+                <p class="help-text">Looking for an older version?<br><a href="https://github.com/KnugiHK/WhatsApp-Chat-Exporter/releases">See all releases</a></p>
+                <div class="download-dialog-actions">
+                    <button type="button" class="btn btn-secondary" id="close-download-dialog">Cancel</button>
+                    <a class="btn" id="download-link" href="https://github.com/KnugiHK/WhatsApp-Chat-Exporter/releases/latest/download/wtsexporter_win_x64.exe">Download</a>
+                </div>
+            </div>
+        </form>
+        <div class="download-progress" id="download-progress" aria-live="polite" aria-busy="true" hidden>
+            <span class="download-spinner" aria-hidden="true"></span>
+            <p>Connecting to GitHub Releases...</p>
+            <p>Your download will start shortly.</p>
+        </div>
+    </dialog>
     
     <script>
         // Simple script to handle smooth scrolling for anchor links
@@ -704,6 +907,48 @@ source licenses.
                     });
                 }
             });
+        });
+
+        const downloadDialog = document.getElementById('download-dialog');
+        const downloadLink = document.getElementById('download-link');
+        const downloadForm = document.getElementById('download-form');
+        const downloadProgress = document.getElementById('download-progress');
+        const downloadAssets = {
+            windows: { x64: 'wtsexporter_win_x64.exe', arm64: 'wtsexporter_win_arm64.exe' },
+            macos: { x64: 'wtsexporter_macos_x64', arm64: 'wtsexporter_macos_arm64' },
+            linux: { x64: 'wtsexporter_linux_x64', arm64: 'wtsexporter_linux_arm64' }
+        };
+        let downloadStatusTimer;
+        let downloadCloseTimer;
+
+        document.getElementById('open-download-dialog').addEventListener('click', () => {
+            downloadDialog.showModal();
+        });
+
+        document.getElementById('close-download-dialog').addEventListener('click', () => {
+            downloadDialog.close();
+        });
+
+        downloadDialog.addEventListener('close', () => {
+            window.clearTimeout(downloadStatusTimer);
+            window.clearTimeout(downloadCloseTimer);
+            downloadForm.hidden = false;
+            downloadProgress.hidden = true;
+        });
+
+        downloadLink.addEventListener('click', () => {
+            downloadStatusTimer = window.setTimeout(() => {
+                downloadForm.hidden = true;
+                downloadProgress.hidden = false;
+                downloadCloseTimer = window.setTimeout(() => downloadDialog.close(), 2000);
+            }, 0);
+        });
+
+        document.getElementById('download-form').addEventListener('change', () => {
+            const platform = document.querySelector('input[name="platform"]:checked').value;
+            const architecture = document.querySelector('input[name="architecture"]:checked').value;
+            const filename = downloadAssets[platform][architecture];
+            downloadLink.href = 'https://github.com/KnugiHK/WhatsApp-Chat-Exporter/releases/latest/download/' + filename;
         });
     </script>
 </body>
